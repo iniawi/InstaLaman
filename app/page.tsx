@@ -2,6 +2,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import RedirectIfLoggedIn from "@/components/RedirectIfLoggedin";
 import VisitStats from "@/components/VisitStats";
+import Testimonials from "@/components/Testimonials";
 import { TEMPLATES } from "@/lib/templates";
 
 // Ganti data kontak di bawah ini dengan data asli kamu.
@@ -9,6 +10,8 @@ const WA_NUMBER = "6281234567890";
 const WA_LABEL = "+62 812-3456-7890";
 const EMAIL = "halo@instalaman.id";
 const ADDRESS = "Jl. Contoh No. 1, Yogyakarta";
+const IG_URL = "https://instagram.com/instalaman"; // ganti dengan akun aslimu
+const TIKTOK_URL = "https://tiktok.com/@instalaman"; // ganti dengan akun aslimu
 
 const waLink = (text: string) =>
   `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
@@ -148,6 +151,24 @@ function Check() {
       strokeLinejoin="round"
     >
       <path d="M3 8.5l3.2 3L13 4.5" />
+    </svg>
+  );
+}
+
+function FtIcon({ children }: { children: React.ReactNode }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="15"
+      height="15"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      {children}
     </svg>
   );
 }
@@ -342,6 +363,7 @@ export default function HomePage() {
       </section>
 
       <VisitStats />
+      <Testimonials />
 
       <div id="kontak" className="kon">
         <div className="kon-m">
@@ -356,35 +378,134 @@ export default function HomePage() {
           </div>
         </div>
 
-        <footer className="ft2">
-          <Link className="brand" href="/">
-            Insta<b>Laman</b>
-          </Link>
-          <div className="kgrid">
-            <a
-              className="k"
-              href={`https://wa.me/${WA_NUMBER}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <small>WhatsApp</small>
-              <b>{WA_LABEL}</b>
-            </a>
-            <a className="k" href={`mailto:${EMAIL}`}>
-              <small>Email</small>
-              <b>{EMAIL}</b>
-            </a>
-            <div className="k">
-              <small>Alamat</small>
-              <b>{ADDRESS}</b>
+        <footer className="ftm">
+          <div className="wrap">
+            <div className="ftm-top">
+              <div className="ftm-brand">
+                <Link className="brand" href="/">
+                  Insta<b>Laman</b>
+                </Link>
+                <p>
+                  Landing page UMKM, jadi dalam hitungan menit. Isi info usaha,
+                  AI menulis teksnya, pelanggan langsung chat lewat WhatsApp.
+                </p>
+                <div className="ftm-social">
+                  <a
+                    href={IG_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                  >
+                    <FtIcon>
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+                    </FtIcon>
+                  </a>
+                  <a
+                    href={TIKTOK_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="TikTok"
+                  >
+                    <FtIcon>
+                      <path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5" />
+                      <path d="M14 4c.4 2.4 2 4 4.5 4.2" />
+                    </FtIcon>
+                  </a>
+                </div>
+              </div>
+
+              <nav className="ftm-col" aria-label="Link cepat">
+                <h4>Link Cepat</h4>
+                <ul>
+                  <li>
+                    <a href="#top">Beranda</a>
+                  </li>
+                  <li>
+                    <a href="#cara">Cara kerja</a>
+                  </li>
+                  <li>
+                    <a href="#fitur">Fitur</a>
+                  </li>
+                  <li>
+                    <a href="#template">Template</a>
+                  </li>
+                  <li>
+                    <a href="#harga">Harga</a>
+                  </li>
+                </ul>
+              </nav>
+
+              <div className="ftm-col">
+                <h4>Hubungi Kami</h4>
+                <ul className="ftm-contact">
+                  <li>
+                    <span className="ftm-ic">
+                      <FtIcon>
+                        <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
+                        <circle cx="12" cy="10" r="2.5" />
+                      </FtIcon>
+                    </span>
+                    <span>{ADDRESS}</span>
+                  </li>
+                  <li>
+                    <span className="ftm-ic">
+                      <FtIcon>
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <path d="M3 7l9 6 9-6" />
+                      </FtIcon>
+                    </span>
+                    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                  </li>
+                  <li>
+                    <span className="ftm-ic">
+                      <FtIcon>
+                        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                      </FtIcon>
+                    </span>
+                    <a
+                      href={`https://wa.me/${WA_NUMBER}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {WA_LABEL}
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </div>
-          </div>
-          <div>
-            © {new Date().getFullYear()} InstaLaman · Landing page UMKM, jadi
-            dalam hitungan menit
+
+            <div className="ftm-bot">
+              Copyright © {new Date().getFullYear()} Insta<b>Laman</b> · Hak
+              cipta dilindungi.
+            </div>
           </div>
         </footer>
       </div>
+
+      <a
+        className="wafab"
+        href={waLink("Halo InstaLaman, saya mau tanya-tanya.")}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Tanya lewat WhatsApp"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden
+        >
+          <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+        </svg>
+        <span>Tanya-tanya</span>
+      </a>
     </div>
   );
 }

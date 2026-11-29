@@ -11,9 +11,7 @@ const LINKS = [
   { id: "fitur", label: "Fitur" },
   { id: "template", label: "Template" },
   { id: "harga", label: "Harga" },
-  { id: "kontak", label: "Kontak" },
 ];
-
 const NAV_H = 64; // tinggi navbar, harus sama dengan .nbi di globals.css
 
 export default function Navbar() {
@@ -31,9 +29,6 @@ export default function Navbar() {
       let cur = "top";
       for (const el of els)
         if (el.getBoundingClientRect().top + window.scrollY <= y) cur = el.id;
-      // Di dasar halaman, paksa "Kontak" aktif.
-      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4)
-        cur = "kontak";
       setActive(cur);
     };
     onScroll();

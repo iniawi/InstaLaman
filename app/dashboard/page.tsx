@@ -12,6 +12,7 @@ import {
   type TemplateKey,
 } from "@/lib/templates";
 import { subdomainHost, subdomainUrl } from "@/lib/site";
+import TestimonialForm from "@/components/TestimonialForm";
 
 type Page = {
   slug: string;
@@ -398,6 +399,7 @@ export default function Dashboard() {
             );
           })}
         </div>
+        {pages.length > 0 && <TestimonialForm defaultBiz={pages[0].name} />}
       </main>
     </div>
   );
