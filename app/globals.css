@@ -2169,3 +2169,13 @@ a.tp:hover {
   cursor: pointer;
   text-decoration: underline;
 }
+/* Halaman /buat saat dibuka di dalam sidebar (sudah login): sembunyikan header lamanya dan rapatkan kolom. */
+[data-shell] .wrap > nav,
+[data-shell] .wrap .back {
+  display: none;
+}
+@media (max-width: 1279px) {
+  [data-shell] .fgrid {
+    grid-template-columns: 1fr;
+  }
+}

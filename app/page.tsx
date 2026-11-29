@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import RedirectIfLoggedIn from "@/components/RedirectIfLoggedin";
 import VisitStats from "@/components/VisitStats";
 import { TEMPLATES } from "@/lib/templates";
 
@@ -154,6 +155,7 @@ function Check() {
 export default function HomePage() {
   return (
     <div id="top">
+      <RedirectIfLoggedIn />
       <Navbar />
       <div className="hero2">
         <div className="wrap">
