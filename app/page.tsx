@@ -8,8 +8,8 @@ import { TEMPLATES } from "@/lib/templates";
 // Ganti data kontak di bawah ini dengan data asli kamu.
 const WA_NUMBER = "6281234567890";
 const WA_LABEL = "+62 812-3456-7890";
-const EMAIL = "halo@instalaman.id";
-const ADDRESS = "Jl. Contoh No. 1, Yogyakarta";
+const EMAIL = "instalaman@gmail.com";
+const ADDRESS = "Jl. Imam Bonjol No. 1, Semarang";
 const IG_URL = "https://instagram.com/instalaman"; // ganti dengan akun aslimu
 const TIKTOK_URL = "https://tiktok.com/@instalaman"; // ganti dengan akun aslimu
 
